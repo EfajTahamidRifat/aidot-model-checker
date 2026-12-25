@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIDOT Model Checker: which layers of your TFLite model AIDOT speeds up</title>
+<meta name="description" content="Open a TensorFlow Lite model in your browser and see which layers the AIDOT RISC-V AI instruction speeds up, with a rough estimate of the gain. Your file is never uploaded.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="mark" href="https://efajtahamidrifat.github.io/xgrow/">AIDOT <span>Model Checker</span></a>
+  <a class="src" href="https://github.com/EfajTahamidRifat/aidot-model-checker">Source on GitHub</a>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Which parts of your model would AIDOT speed up?</h1>
+    <p class="lede">Open a TensorFlow Lite model (<code>.tflite</code>). The checker lists every layer, counts its
+      multiply‑adds and shows which ones run faster with the AIDOT RISC‑V AI instruction.</p>
+    <p class="private">Your file stays on your computer. This page reads it in your browser and uploads nothing.</p>
+  </section>
+
+  <section class="drop" id="drop" tabindex="0" aria-describedby="drop-hint">
+    <input type="file" id="file" accept=".tflite" hidden>
+    <p class="big">Drop a <code>.tflite</code> file here</p>
+    <p id="drop-hint"><button type="button" id="pick">Choose a file</button> or try an example:
+      <button type="button" class="ex" data-file="examples/micro_speech_quantized.tflite">Speech (micro_speech)</button>
+      <button type="button" class="ex" data-file="examples/hello_world_int8.tflite">Hello world</button>
+      <button type="button" class="ex" data-file="examples/seanet_conv1.tflite">16-bit conv</button>
+    </p>
+  </section>
+
+  <p class="error" id="error" role="alert" hidden></p>
+
+  <section id="result" hidden aria-live="polite">
+    <h2 id="model-name">Model</h2>
+    <div class="summary">
+      <div><b id="sp-today">–</b><span>estimated speed‑up today</span></div>
+      <div><b id="sp-later">–</b><span>when the planned layers are ready</span></div>
+      <div><b id="share">–</b><span>of the multiply‑adds AIDOT can take today</span></div>
+      <div><b id="macs">–</b><span>multiply‑adds per inference</span></div>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="bar-today"></i><i id="bar-later"></i></div>
+    <p class="legend"><span class="k t"></span>faster today <span class="k l"></span>planned <span class="k c"></span>stays on the CPU</p>
+
+    <h3>Layer by layer</h3>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>#</th><th>Layer</th><th>Shape</th><th class="n">Multiply‑adds</th><th class="n">Share</th><th>AIDOT</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="tip" id="tip"></p>
+  </section>
+
+  <section class="how">
+    <h2>How the estimate works</h2>
+    <p>The checker reads the layer shapes from your file and counts the multiply‑adds in each layer. It then applies
+      results from cycle‑accurate RTL simulation of the 64‑bit CVA6 RISC‑V core:</p>
+    <ul id="assumptions"></ul>
+    <p>It is a first estimate for planning, not a measurement of your model. For real numbers on your model,
+      <a href="https://github.com/EfajTahamidRifat/xgrow/issues/new?template=benchmark.yml">request a free benchmark</a>
+      or <a href="mailto:efajtahamid@gmail.com?subject=AIDOT%20model%20check">email the designer</a>.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Open source under the Apache 2.0 licence. Made by Dewan Efaj Tahamid Rifat, designer of
+    <a href="https://efajtahamidrifat.github.io/xgrow/">AIDOT</a>. AIDOT itself is licensed IP; this checker is free.</p>
+</footer>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
