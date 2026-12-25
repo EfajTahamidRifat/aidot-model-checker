@@ -1,0 +1,73 @@
+/* AIDOT Model Checker. Copyright 2026 Dewan Efaj Tahamid Rifat. Apache-2.0. */
+:root {
+  --paper: #EEF1EC; --ink: #17201D; --muted: #55615C; --rule: #C3CCC5;
+  --oxide: #4B2FD6; --metal: #C9A54B; --cpu: #D5DBD6;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 var(--sans); font-variant-numeric: tabular-nums; }
+a { color: inherit; text-underline-offset: 3px; }
+code { font-size: .92em; background: #fff; padding: 1px 5px; border: 1px solid var(--rule); border-radius: 2px; }
+:focus-visible { outline: 3px solid var(--oxide); outline-offset: 2px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-inline: 24px; }
+
+.top { display: flex; justify-content: space-between; align-items: center; padding-block: 20px; border-bottom: 1px solid var(--rule); }
+.mark { font-weight: 800; text-decoration: none; letter-spacing: -.01em; font-size: 19px; }
+.mark span { font-weight: 500; color: var(--muted); }
+.src { font-size: 15px; font-weight: 600; }
+
+.intro { padding: 56px 0 28px; }
+h1 { font-size: clamp(30px, 4.6vw, 48px); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 16px; max-width: 18em; }
+.lede { font-size: 19px; max-width: 38em; margin: 0 0 10px; }
+.private { color: var(--muted); margin: 0; font-size: 16px; }
+
+.drop { border: 2px dashed var(--muted); background: #fff; padding: 36px 24px; text-align: center; margin-bottom: 20px; transition: background-color .15s, border-color .15s; }
+.drop.over { border-color: var(--oxide); background: #ECE9FB; }
+.drop .big { font-size: 22px; font-weight: 700; margin: 0 0 10px; }
+.drop p { margin: 0; }
+.drop button { font: inherit; font-size: 15px; font-weight: 600; padding: 7px 12px; margin: 4px 2px; border: 2px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; border-radius: 2px; }
+.drop button#pick { background: var(--oxide); border-color: var(--oxide); color: #fff; }
+.drop button:hover { background: var(--ink); color: var(--paper); }
+.error { background: #fff; border-left: 4px solid #B3261E; padding: 12px 16px; }
+
+#result { padding: 12px 0 8px; }
+h2 { font-size: 28px; letter-spacing: -.015em; margin: 24px 0 14px; line-height: 1.15; word-break: break-word; }
+h3 { font-size: 19px; margin: 30px 0 10px; }
+.summary { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--ink); }
+.summary div { padding: 14px 16px 14px 0; }
+.summary b { display: block; font-size: 32px; line-height: 1.1; letter-spacing: -.02em; }
+.summary div:first-child b { color: var(--oxide); }
+.summary span { font-size: 14px; color: var(--muted); }
+.bar { display: flex; height: 14px; background: var(--cpu); margin-top: 8px; }
+.bar i { display: block; height: 100%; }
+#bar-today { background: var(--oxide); }
+#bar-later { background: var(--metal); }
+.legend { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+.legend .k { display: inline-block; width: 11px; height: 11px; margin: 0 5px 0 12px; vertical-align: -1px; }
+.legend .k:first-child { margin-left: 0; }
+.k.t { background: var(--oxide); } .k.l { background: var(--metal); } .k.c { background: var(--cpu); }
+
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 640px; }
+th, td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-size: 13px; color: var(--muted); font-weight: 600; border-bottom: 2px solid var(--ink); }
+td.n, th.n { text-align: right; }
+td.op { font-weight: 650; }
+td.d { color: var(--muted); }
+.pill { display: inline-block; font-size: 13px; font-weight: 650; padding: 1px 8px; border-radius: 2px; white-space: nowrap; }
+.pill.supported { background: var(--oxide); color: #fff; }
+.pill.planned { background: var(--metal); color: var(--ink); }
+.pill.int16, .pill.float, .pill.other, .pill.none { background: var(--cpu); color: var(--ink); }
+.tip { color: var(--muted); font-size: 15px; }
+
+.how { border-top: 1px solid var(--rule); margin-top: 40px; padding: 8px 0 24px; max-width: 46em; }
+.how ul { padding-left: 20px; }
+.how li { margin-bottom: 4px; }
+footer { border-top: 2px solid var(--ink); padding-block: 24px 40px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 720px) {
+  .summary { grid-template-columns: 1fr 1fr; }
+  .summary b { font-size: 26px; }
+  .intro { padding-top: 36px; }
+}
+@media (prefers-reduced-motion: reduce) { .drop { transition: none; } }
