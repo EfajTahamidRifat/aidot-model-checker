@@ -69,5 +69,7 @@ footer { border-top: 2px solid var(--ink); padding-block: 24px 40px; color: var(
   .summary { grid-template-columns: 1fr 1fr; }
   .summary b { font-size: 26px; }
   .intro { padding-top: 36px; }
+  table { min-width: 0; font-size: 14px; }
+  th:nth-child(3), td.d { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .drop { transition: none; } }
