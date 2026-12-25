@@ -38,9 +38,8 @@ inputs. AIDOT is licensed IP; this checker is free and open source.
    | Layer | 8‑bit (int8) | 16‑bit | float |
    |---|---|---|---|
    | Fully‑connected | **Faster today** (measured) | stays on CPU | quantize first |
-   | Convolution | **Faster today** (measured) | stays on CPU | quantize first |
+   | Convolution, depthwise convolution | **Faster today** (measured) | stays on CPU | quantize first |
    | Batch matmul, transposed convolution | planned | stays on CPU | quantize first |
-   | Depthwise convolution | planned (smaller gain) | stays on CPU | quantize first |
    | Everything else | runs on the CPU as before | | |
 
 3. It applies results from cycle‑accurate RTL simulation of the 64‑bit CVA6 RISC‑V core with AIDOT, in cycles per
@@ -50,8 +49,9 @@ inputs. AIDOT is licensed IP; this checker is free and open source.
    |---|---|---|
    | Fully‑connected (256 → 64) | about 12.5 | about 1.9 |
    | Convolution (8×8×16, 3×3 → 16) | about 11.4 | about 3.1 |
+   | Depthwise (micro_speech layer) | about 19.2 | about 6.5 |
 
-   Depthwise convolution is assumed to gain at most 2×. Layers without multiply‑adds cost about 4 cycles per output
+   Layers without multiply‑adds cost about 4 cycles per output
    value, and every layer has 300 cycles of setup, the same with or without AIDOT. All numbers are in
    [`src/estimate.js`](src/estimate.js).
 
