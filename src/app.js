@@ -105,7 +105,8 @@ const A = ASSUMPTIONS;
 const list = [
   `TFLite reference int8 layer: about ${A.refCyclesPerMac.toFixed(1)} cycles per multiply‑add.`,
   `Same layer with AIDOT: about ${A.aidotCyclesPerMac.toFixed(1)} cycles per multiply‑add, identical outputs (fully‑connected, measured).`,
-  'Convolution, batch matmul and transposed convolution: assumed to reach the same rate once their TFLM kernels are ready.',
+  `Convolution: about ${A.convRefCyclesPerMac.toFixed(1)} cycles per multiply‑add with the TFLite reference, ${A.convAidotCyclesPerMac.toFixed(1)} with AIDOT, identical outputs (measured).`,
+  'Batch matmul and transposed convolution: assumed to reach the fully‑connected rate once their TFLM kernels are ready.',
   `Depthwise convolution reuses each weight less, so it is assumed to gain at most ${A.depthwiseGain}×.`,
   `Layers without multiply‑adds: about ${A.otherCyclesPerValue} cycles per output value, plus ${A.layerOverheadCycles} cycles of setup per layer, unchanged by AIDOT.`,
 ];

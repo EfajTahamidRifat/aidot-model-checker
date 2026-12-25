@@ -23,8 +23,8 @@ export const ASSUMPTIONS = {
 };
 
 export const STATUS = {
-  supported: { label: 'Faster today', note: 'Measured: AIDOT kernel, outputs identical to TFLM' },
-  planned: { label: 'Planned', note: 'AIDOT can run this layer; the TFLM kernel is in development (estimate)' },
+  supported: { label: 'Faster today', note: 'Measured: AIDOT TFLM kernel, outputs identical to TFLM' },
+  planned: { label: 'Planned', note: 'AIDOT can run this layer; its TFLM kernel is in development (estimate)' },
   int16: { label: 'Stays on CPU', note: 'AIDOT takes 8-bit inputs; this layer uses 16-bit values' },
   float: { label: 'Quantize first', note: 'Float layer: convert the model to int8 to use AIDOT' },
   none: { label: 'No multiply-adds', note: 'Small cost, runs on the CPU as before' },
