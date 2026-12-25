@@ -38,17 +38,18 @@ inputs. AIDOT is licensed IP; this checker is free and open source.
    | Layer | 8‑bit (int8) | 16‑bit | float |
    |---|---|---|---|
    | Fully‑connected | **Faster today** (measured) | stays on CPU | quantize first |
-   | Convolution, batch matmul, transposed convolution | planned | stays on CPU | quantize first |
+   | Convolution | **Faster today** (measured) | stays on CPU | quantize first |
+   | Batch matmul, transposed convolution | planned | stays on CPU | quantize first |
    | Depthwise convolution | planned (smaller gain) | stays on CPU | quantize first |
    | Everything else | runs on the CPU as before | | |
 
-3. It applies results from cycle‑accurate RTL simulation of the 64‑bit CVA6 RISC‑V core with AIDOT, from an int8
-   fully‑connected layer (256 inputs, 64 outputs):
+3. It applies results from cycle‑accurate RTL simulation of the 64‑bit CVA6 RISC‑V core with AIDOT, in cycles per
+   multiply‑add:
 
-   | | Cycles per multiply‑add |
-   |---|---|
-   | TFLite Micro reference kernel | about 12.5 |
-   | AIDOT kernel, identical outputs | about 1.9 |
+   | Layer | TFLite Micro reference | AIDOT kernel, identical outputs |
+   |---|---|---|
+   | Fully‑connected (256 → 64) | about 12.5 | about 1.9 |
+   | Convolution (8×8×16, 3×3 → 16) | about 11.4 | about 3.1 |
 
    Depthwise convolution is assumed to gain at most 2×. Layers without multiply‑adds cost about 4 cycles per output
    value, and every layer has 300 cycles of setup, the same with or without AIDOT. All numbers are in
