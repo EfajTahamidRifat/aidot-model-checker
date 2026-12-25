@@ -1,0 +1,14 @@
+{
+  "name": "aidot-model-checker",
+  "version": "0.1.0",
+  "description": "Check a TensorFlow Lite model in your browser: which layers the AIDOT RISC-V AI instruction speeds up, and a rough speed estimate.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "Dewan Efaj Tahamid Rifat",
+  "repository": "github:EfajTahamidRifat/aidot-model-checker",
+  "scripts": {
+    "test": "node test/run.mjs",
+    "start": "python3 -m http.server 8000"
+  },
+  "keywords": ["tflite", "tensorflow-lite", "risc-v", "edge-ai", "tinyml", "aidot"]
+}
