@@ -14,6 +14,8 @@ export const ASSUMPTIONS = {
   depthwiseGain: 2,
   // cost of layers without multiply-adds (reshape, add, softmax, ...): cycles per output value, same with or without AIDOT
   otherCyclesPerValue: 4,
+  // fixed cost of calling any layer (setup, loops, requantization tables), same with or without AIDOT
+  layerOverheadCycles: 300,
 };
 
 export const STATUS = {
@@ -61,6 +63,7 @@ export function analyze(model, a = ASSUMPTIONS) {
       } else {
         base = today = later = outputElements(sg, op) * a.otherCyclesPerValue;
       }
+      base += a.layerOverheadCycles; today += a.layerOverheadCycles; later += a.layerOverheadCycles;
       rows.push({ subgraph: sg.index, index: op.index, op: op.op, detail, macs, status, base, today, later });
     }
   }
