@@ -1,0 +1,8 @@
+AIDOT Model Checker
+Copyright 2026 Dewan Efaj Tahamid Rifat
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The example models in examples/ come from TensorFlow Lite Micro
+(https://github.com/tensorflow/tflite-micro), Copyright The TensorFlow Authors, Apache License 2.0.
+The operator list in src/ops.js follows the TensorFlow Lite schema (schema.fbs), Apache License 2.0.
