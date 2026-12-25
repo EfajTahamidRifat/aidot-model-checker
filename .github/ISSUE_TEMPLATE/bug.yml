@@ -1,0 +1,21 @@
+name: Model did not load or a number looks wrong
+description: Tell us what the checker showed. Please do not attach private model files.
+labels: [bug]
+body:
+  - type: input
+    id: layer
+    attributes:
+      label: Layer type
+      placeholder: e.g. CONV_2D
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Paste the shapes and numbers from the page, and what you expected.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      placeholder: e.g. Chrome 131 on Android
