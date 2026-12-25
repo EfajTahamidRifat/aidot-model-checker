@@ -10,6 +10,10 @@ export const ASSUMPTIONS = {
   refCyclesPerMac: 204272 / 16384,
   // the same layer with the AIDOT kernel: 30,736 cycles, identical outputs
   aidotCyclesPerMac: 30736 / 16384,
+  // TFLM reference int8 CONV_2D (8x8x16, 3x3 -> 16, 147,456 MACs) on CVA6: 1,677,827 cycles
+  convRefCyclesPerMac: 1677827 / 147456,
+  // the same convolution with the AIDOT kernel: 450,852 cycles, identical outputs
+  convAidotCyclesPerMac: 450852 / 147456,
   // depthwise convolution reuses each weight less, so assume a smaller gain until it is measured
   depthwiseGain: 2,
   // cost of layers without multiply-adds (reshape, add, softmax, ...): cycles per output value, same with or without AIDOT
@@ -39,10 +43,13 @@ export function classify(sg, op, macs) {
   if (tin === 'INT16') return 'int16';
   const int8ish = (t) => t === 'INT8' || t === 'INT4' || t === 'UINT8';
   if (!int8ish(tin) || !int8ish(tw)) return 'other';
-  return op.op === 'FULLY_CONNECTED' ? 'supported' : 'planned';
+  return op.op === 'FULLY_CONNECTED' || op.op === 'CONV_2D' ? 'supported' : 'planned';
 }
 
+function refRate(op, a) { return op.op === 'CONV_2D' ? a.convRefCyclesPerMac : a.refCyclesPerMac; }
+
 function aidotGain(op, a) {
+  if (op.op === 'CONV_2D') return a.convRefCyclesPerMac / a.convAidotCyclesPerMac;
   const g = a.refCyclesPerMac / a.aidotCyclesPerMac;
   return op.op === 'DEPTHWISE_CONV_2D' ? Math.min(a.depthwiseGain, g) : g;
 }
@@ -56,7 +63,7 @@ export function analyze(model, a = ASSUMPTIONS) {
       const status = classify(sg, op, macs);
       let base, today, later;
       if (macs > 0) {
-        base = macs * a.refCyclesPerMac;
+        base = macs * refRate(op, a);
         const fast = base / aidotGain(op, a);
         today = status === 'supported' ? fast : base;
         later = status === 'supported' || status === 'planned' ? fast : base;
