@@ -14,8 +14,10 @@ export const ASSUMPTIONS = {
   convRefCyclesPerMac: 1677827 / 147456,
   // the same convolution with the AIDOT kernel: 450,852 cycles, identical outputs
   convAidotCyclesPerMac: 450852 / 147456,
-  // depthwise convolution reuses each weight less, so assume a smaller gain until it is measured
-  depthwiseGain: 2,
+  // TFLM reference int8 DEPTHWISE_CONV_2D (micro_speech layer: 49x40x1, 10x8, x8, 320,000 MACs) on CVA6: 6,128,986 cycles
+  dwRefCyclesPerMac: 6128986 / 320000,
+  // the same layer with the AIDOT kernel: 2,080,232 cycles, identical outputs
+  dwAidotCyclesPerMac: 2080232 / 320000,
   // cost of layers without multiply-adds (reshape, add, softmax, ...): cycles per output value, same with or without AIDOT
   otherCyclesPerValue: 4,
   // fixed cost of calling any layer (setup, loops, requantization tables), same with or without AIDOT
@@ -43,15 +45,19 @@ export function classify(sg, op, macs) {
   if (tin === 'INT16') return 'int16';
   const int8ish = (t) => t === 'INT8' || t === 'INT4' || t === 'UINT8';
   if (!int8ish(tin) || !int8ish(tw)) return 'other';
-  return op.op === 'FULLY_CONNECTED' || op.op === 'CONV_2D' ? 'supported' : 'planned';
+  return ['FULLY_CONNECTED', 'CONV_2D', 'DEPTHWISE_CONV_2D'].includes(op.op) ? 'supported' : 'planned';
 }
 
-function refRate(op, a) { return op.op === 'CONV_2D' ? a.convRefCyclesPerMac : a.refCyclesPerMac; }
+function refRate(op, a) {
+  if (op.op === 'CONV_2D') return a.convRefCyclesPerMac;
+  if (op.op === 'DEPTHWISE_CONV_2D') return a.dwRefCyclesPerMac;
+  return a.refCyclesPerMac;
+}
 
 function aidotGain(op, a) {
   if (op.op === 'CONV_2D') return a.convRefCyclesPerMac / a.convAidotCyclesPerMac;
-  const g = a.refCyclesPerMac / a.aidotCyclesPerMac;
-  return op.op === 'DEPTHWISE_CONV_2D' ? Math.min(a.depthwiseGain, g) : g;
+  if (op.op === 'DEPTHWISE_CONV_2D') return a.dwRefCyclesPerMac / a.dwAidotCyclesPerMac;
+  return a.refCyclesPerMac / a.aidotCyclesPerMac;
 }
 
 // Analyse a parsed model. Returns one row per layer plus totals.

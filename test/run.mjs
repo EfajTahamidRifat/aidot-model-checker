@@ -23,9 +23,9 @@ const ok = (name) => { n++; console.log(`ok ${n} - ${name}`); };
   const r = analyze(load('micro_speech_quantized.tflite'));
   assert.deepEqual(r.rows.map((x) => x.op), ['RESHAPE', 'DEPTHWISE_CONV_2D', 'FULLY_CONNECTED', 'SOFTMAX']);
   assert.deepEqual(r.rows.map((x) => x.macs), [0, 320000, 16000, 0]);
-  assert.deepEqual(r.rows.map((x) => x.status), ['none', 'planned', 'supported', 'none']);
-  assert.ok(r.totals.speedupLater > r.totals.speedupToday);
-  ok('micro_speech: depthwise 320,000 + fully-connected 16,000 multiply-adds; depthwise planned');
+  assert.deepEqual(r.rows.map((x) => x.status), ['none', 'supported', 'supported', 'none']);
+  assert.ok(r.totals.speedupToday > 2.5);
+  ok('micro_speech: depthwise 320,000 + fully-connected 16,000 multiply-adds; both faster today');
 }
 {
   const r = analyze(load('seanet_conv1.tflite'));
