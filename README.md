@@ -47,8 +47,8 @@ inputs. AIDOT is licensed IP; this checker is free and open source.
 
    | Layer | TFLite Micro reference | AIDOT kernel, identical outputs |
    |---|---|---|
-   | Fully‑connected (256 → 64) | about 12.5 | about 1.9 |
-   | Convolution (8×8×16, 3×3 → 16) | about 11.4 | about 2.9 |
+   | Fully‑connected (256 → 64) | about 12.5 | about 1.7 |
+   | Convolution (8×8×16, 3×3 → 16) | about 11.3 | about 2.4 |
    | Depthwise (micro_speech layer) | about 19.2 | about 6.5 |
 
    Layers without multiply‑adds cost about 4 cycles per output
