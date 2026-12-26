@@ -14,10 +14,10 @@ export const ASSUMPTIONS = {
   convRefCyclesPerMac: 1669532 / 147456,
   // the same convolution with the AIDOT kernel: 450,852 cycles, identical outputs
   convAidotCyclesPerMac: 350561 / 147456,
-  // TFLM reference int8 DEPTHWISE_CONV_2D (micro_speech layer: 49x40x1, 10x8, x8, 320,000 MACs) on CVA6: 6,128,986 cycles
-  dwRefCyclesPerMac: 6128986 / 320000,
-  // the same layer with the AIDOT kernel: 2,080,232 cycles, identical outputs
-  dwAidotCyclesPerMac: 2080232 / 320000,
+  // TFLM reference int8 DEPTHWISE_CONV_2D (micro_speech layer: 49x40x1, 10x8, x8, 320,000 MACs) on CVA6: 6,171,859 cycles
+  dwRefCyclesPerMac: 6171859 / 320000,
+  // the same layer with the AIDOT kernel: 1,707,978 cycles, identical outputs
+  dwAidotCyclesPerMac: 1707978 / 320000,
   // cost of layers without multiply-adds (reshape, add, softmax, ...): cycles per output value, same with or without AIDOT
   otherCyclesPerValue: 4,
   // fixed cost of calling any layer (setup, loops, requantization tables), same with or without AIDOT
