@@ -22,6 +22,9 @@ export const ASSUMPTIONS = {
   otherCyclesPerValue: 4,
   // fixed cost of calling any layer (setup, loops, requantization tables), same with or without AIDOT
   layerOverheadCycles: 300,
+  // simple roofline: the AIDOT unit peaks at 16 multiply-adds per cycle; a 64-bit memory bus moves 8 bytes per cycle
+  peakMacsPerCycle: 16,
+  memBytesPerCycle: 8,
 };
 
 export const STATUS = {
@@ -46,6 +49,17 @@ export function classify(sg, op, macs) {
   const int8ish = (t) => t === 'INT8' || t === 'INT4' || t === 'UINT8';
   if (!int8ish(tin) || !int8ish(tw)) return 'other';
   return ['FULLY_CONNECTED', 'CONV_2D', 'DEPTHWISE_CONV_2D'].includes(op.op) ? 'supported' : 'planned';
+}
+
+const BYTES = { INT8: 1, UINT8: 1, INT4: 0.5, INT16: 2, INT32: 4, FLOAT16: 2, FLOAT32: 4 };
+// Bytes a layer must move at least once: its inputs (activations, weights, bias) and outputs.
+function layerBytes(sg, op) {
+  const one = (i) => {
+    const t = i >= 0 ? sg.tensors[i] : null;
+    if (!t) return 0;
+    return t.shape.reduce((x, y) => x * Math.max(1, y), 1) * (BYTES[t.type] || 1);
+  };
+  return [...op.inputs, ...op.outputs].reduce((s, i) => s + one(i), 0);
 }
 
 function refRate(op, a) {
@@ -77,7 +91,11 @@ export function analyze(model, a = ASSUMPTIONS) {
         base = today = later = outputElements(sg, op) * a.otherCyclesPerValue;
       }
       base += a.layerOverheadCycles; today += a.layerOverheadCycles; later += a.layerOverheadCycles;
-      rows.push({ subgraph: sg.index, index: op.index, op: op.op, detail, macs, status, base, today, later });
+      const bytes = layerBytes(sg, op);
+      // compute time at peak vs time to move the data once: whichever is longer limits the layer
+      const bound = macs === 0 ? '' : macs / a.peakMacsPerCycle >= bytes / a.memBytesPerCycle ? 'compute' : 'memory';
+      rows.push({ subgraph: sg.index, index: op.index, op: op.op, detail, macs, status, base, today, later, bytes, bound,
+                  intensity: bytes ? macs / bytes : 0 });
     }
   }
   const sum = (k) => rows.reduce((s, r) => s + r[k], 0);

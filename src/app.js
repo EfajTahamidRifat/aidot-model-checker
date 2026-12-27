@@ -39,6 +39,7 @@ function show(name, model) {
       [row.detail || shapeText(sg, op), 'd'],
       [row.macs ? fmt(row.macs) : '–', 'n'],
       [row.macs && T.macs ? pct(row.macs / T.macs) : '', 'n'],
+      [row.bound ? `${row.bound} (${row.intensity.toFixed(1)})` : '', 'b'],
     ];
     for (const [text, cls] of cells) {
       const td = document.createElement('td');
@@ -108,6 +109,7 @@ const list = [
   `Convolution: about ${A.convRefCyclesPerMac.toFixed(1)} cycles per multiply‑add with the TFLite reference, ${A.convAidotCyclesPerMac.toFixed(1)} with AIDOT, identical outputs (measured).`,
   'Batch matmul and transposed convolution: assumed to reach the fully‑connected rate once their TFLM kernels are ready.',
   `Depthwise convolution: about ${A.dwRefCyclesPerMac.toFixed(1)} cycles per multiply‑add with the TFLite reference, ${A.dwAidotCyclesPerMac.toFixed(1)} with AIDOT, identical outputs (micro_speech layer, measured).`,
+  `Limited by: a simple roofline. At its peak AIDOT does ${A.peakMacsPerCycle} multiply‑adds per cycle and a 64‑bit memory bus moves ${A.memBytesPerCycle} bytes per cycle, so a layer with fewer than ${(A.peakMacsPerCycle / A.memBytesPerCycle).toFixed(0)} multiply‑adds per byte it must read or write (the number in brackets) is limited by memory, not by the AI unit. Estimate.`,
   `Layers without multiply‑adds: about ${A.otherCyclesPerValue} cycles per output value, plus ${A.layerOverheadCycles} cycles of setup per layer, unchanged by AIDOT.`,
 ];
 for (const t of list) { const li = document.createElement('li'); li.textContent = t; $('assumptions').appendChild(li); }

@@ -23,6 +23,15 @@ For the whole model:
 - an estimated speed‑up today, and once the planned layers are ready
 - the share of the multiply‑adds AIDOT can take
 
+
+## Limited by (roofline)
+
+Each layer with multiply-adds also shows whether it is limited by the AI unit ("compute") or by memory ("memory"),
+from a simple roofline: AIDOT peaks at 16 multiply-adds per cycle and a 64-bit bus moves 8 bytes per cycle, so a
+layer needs at least 2 multiply-adds per byte it reads or writes (shown in brackets) to keep the unit busy. Example:
+the micro_speech depthwise layer is compute-limited (48 per byte); its final fully-connected layer is
+memory-limited (0.8 per byte). This is an estimate from tensor sizes, not a measurement.
+
 ## What AIDOT is
 
 [AIDOT](https://efajtahamidrifat.github.io/xgrow/) is a small AI unit that plugs into a RISC‑V CPU through the
